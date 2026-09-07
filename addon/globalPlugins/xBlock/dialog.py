@@ -1,11 +1,10 @@
-# dialog.py
 
 import wx
 import api
-import core
 import ui
 import watchdog
 import keyboardHandler
+import threading
 import time
 import ctypes
 from ctypes import wintypes
@@ -21,7 +20,10 @@ class XBlockDialog(wx.Dialog):
 		self.editingBlockName = None
 		self.editingCategory = None
 		self._init_ui()
-		self._select_category("All")
+		startCategory = self.config.get("lastCategory", "All")
+		if startCategory not in self.config["Categories"]:
+			startCategory = "All"
+		self._select_category(startCategory)
 		self._update_ui_state()
 		wx.CallAfter(self._set_focus)
 
@@ -157,6 +159,7 @@ class XBlockDialog(wx.Dialog):
 		if cat_name not in self.config["Categories"]:
 			return
 		self.currentCategory = cat_name
+		self.config["lastCategory"] = cat_name
 		self._refresh_category_list()
 		self._refresh_and_save(renormalize=True)
 		self._clear_inputs()
@@ -518,25 +521,25 @@ class XBlockDialog(wx.Dialog):
 				_("Error"), wx.OK | wx.ICON_ERROR)
 			return
 
-		self.Hide()
-		wx.CallAfter(self._do_paste)
-
-	def _do_paste(self):
-		try:
-			focus = api.getFocusObject()
+		focus = api.getFocusObject()
+		if not focus or not focus.windowHandle:
+			focus = api.getForegroundObject()
 			if not focus or not focus.windowHandle:
-				focus = api.getForegroundObject()
-				if not focus or not focus.windowHandle:
-					self._show_paste_error()
-					return
-			
+				self._show_paste_error()
+				return
+
+		self.Hide()
+		threading.Thread(target=self._simulatePasteKeys, daemon=True).start()
+
+	def _simulatePasteKeys(self):
+		try:
 			time.sleep(0.05)
-			
+
 			VK_CONTROL = 0x11
 			VK_V = 0x56
 			KEYEVENTF_KEYUP = 0x0002
 			user32 = ctypes.windll.user32
-			
+
 			user32.keybd_event(VK_CONTROL, 0, 0, 0)
 			time.sleep(0.01)
 			user32.keybd_event(VK_V, 0, 0, 0)
@@ -544,12 +547,12 @@ class XBlockDialog(wx.Dialog):
 			user32.keybd_event(VK_V, 0, KEYEVENTF_KEYUP, 0)
 			time.sleep(0.01)
 			user32.keybd_event(VK_CONTROL, 0, KEYEVENTF_KEYUP, 0)
-			
+
 		except Exception as e:
 			log.error(f"Paste failed: {type(e).__name__}: {e}")
-			self._show_paste_error()
+			wx.CallAfter(self._show_paste_error)
 		finally:
-			core.callLater(100, self.Destroy)
+			wx.CallAfter(self.Destroy)
 
 	def _show_paste_error(self):
 		wx.CallAfter(wx.MessageBox,
@@ -572,3 +575,4 @@ class XBlockDialog(wx.Dialog):
 
 	def _on_close(self, event):
 		self.Destroy()
+

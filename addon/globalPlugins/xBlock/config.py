@@ -1,15 +1,34 @@
-# config.py
 
 import os
+import shutil
 import globalVars
 from configobj import ConfigObj
 from logHandler import log
 
 old_config_path = os.path.join(globalVars.appArgs.configPath, "xBlock.ini")
-new_config_dir = os.path.join(globalVars.appArgs.configPath, "ChaiChaimee")
+legacy_config_path = os.path.join(globalVars.appArgs.configPath, "ChaiChaimee", "xBlock.ini")
+new_config_dir = os.path.join(globalVars.appArgs.configPath, "ChaiChaimee", "xBlock")
 new_config_path = os.path.join(new_config_dir, "xBlock.ini")
 
 os.makedirs(new_config_dir, exist_ok=True)
+
+def _migrate_legacy_folder():
+	if os.path.isfile(new_config_path):
+		return
+	if not os.path.isfile(legacy_config_path):
+		return
+	log.info("xBlock: Found legacy config at %s, moving to %s", legacy_config_path, new_config_path)
+	try:
+		shutil.move(legacy_config_path, new_config_path)
+		log.info("xBlock: Legacy config moved to standardized addon folder")
+	except OSError as e:
+		log.error("xBlock: Failed to move legacy config, falling back to copy: %s", e)
+		try:
+			shutil.copyfile(legacy_config_path, new_config_path)
+			os.remove(legacy_config_path)
+			log.info("xBlock: Legacy config copied and old file removed")
+		except OSError as copyErr:
+			log.error("xBlock: Failed to copy legacy config: %s", copyErr)
 
 def _ensure_correct_structure(config):
 	changed = False
@@ -33,6 +52,10 @@ def _ensure_correct_structure(config):
 	if "version" not in config:
 		config["version"] = "2"
 		changed = True
+	if "lastCategory" not in config or config["lastCategory"] not in config["Categories"]:
+		config["lastCategory"] = "All"
+		changed = True
+		log.info("xBlock: Reset lastCategory to 'All'")
 	return changed
 
 def _convert_blocks(blocks_dict):
@@ -122,6 +145,8 @@ def _migrate_from_old():
 	return new_config
 
 def get_config():
+	_migrate_legacy_folder()
+
 	if os.path.isfile(new_config_path):
 		log.info("xBlock: Loading existing config from %s", new_config_path)
 		config = ConfigObj(new_config_path, encoding='utf-8', list_values=True)
@@ -156,6 +181,7 @@ def get_config():
 	config = ConfigObj(encoding='utf-8')
 	config["Categories"] = {"All": {"blocks": {}}}
 	config["version"] = "2"
+	config["lastCategory"] = "All"
 	config.filename = new_config_path
 	config.write()
 	return config
@@ -163,3 +189,4 @@ def get_config():
 def save_config(config):
 	config.write()
 	log.debug("xBlock: Config saved")
+
