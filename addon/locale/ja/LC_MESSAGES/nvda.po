@@ -1,58 +1,55 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: xBlock 2026.4.4\n"
+"Project-Id-Version: xBlock 2027.1.0\n"
 "Report-Msgid-Bugs-To: chaicm75@gmail.com\n"
-"POT-Creation-Date: 2026-04-16 17:15+0700\n"
-"PO-Revision-Date: 2026-04-16 17:45+0700\n"
+"POT-Creation-Date: 2026-12-29 15:20+0700\n"
+"PO-Revision-Date: \n"
 "Last-Translator: chaiBot and Malee Yamazaki\n"
 "Language-Team: Japanese\n"
 "Language: ja\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"X-Generator: DevOn Addon\n"
+"X-Generator: ChaiBot Addon\n"
 
-#: dialog.py:70
-#: dialog.py:222
-msgid "&Add"
-msgstr "追加(&A)"
-
-#: dialog.py:76
+#: dialog.py:82
 msgid "&Cancel"
 msgstr "キャンセル(&C)"
 
-#: dialog.py:73
-#: dialog.py:136
+#: dialog.py:145
 msgid "&Delete"
 msgstr "削除(&D)"
 
-#: dialog.py:71
-#: dialog.py:131
+#: dialog.py:75
 msgid "&Edit"
 msgstr "編集(&E)"
 
-#: dialog.py:122
+#: dialog.py:140
+msgid "&Edit (Alt+E)"
+msgstr "編集(&E) (Alt+E)"
+
+#: dialog.py:131
 msgid "&Edit Category"
 msgstr "カテゴリの編集(&E)"
 
-#: dialog.py:121
+#: dialog.py:78
+msgid "&Move to Category"
+msgstr "カテゴiへ移動(&M)"
+
+#: dialog.py:130
 msgid "&New Category"
 msgstr "新規カテゴリ(&N)"
 
-#: dialog.py:72
-#: dialog.py:130
+#: dialog.py:76
+#: dialog.py:139
 msgid "&Paste"
 msgstr "貼り付け(&P)"
 
 #: dialog.py:132
-msgid "&Pin/Unpin"
-msgstr "固定/解除(&P)"
-
-#: dialog.py:123
 msgid "&Remove Category"
 msgstr "カテゴリの削除(&R)"
 
-#: dialog.py:411
+#: dialog.py:481
 msgid "&Save"
 msgstr "保存(&S)"
 
@@ -60,115 +57,123 @@ msgstr "保存(&S)"
 msgid "&Shortcut to open xBlock:"
 msgstr "xBlockを開くショートカット(&S):"
 
-#: dialog.py:375
+#: dialog.py:439
 msgid "A block with this name already exists in this category."
 msgstr "この名前のブロックはこのカテゴリに既に存在します。"
 
-#: dialog.py:56
+#: dialog.py:74
+#: dialog.py:242
+msgid "A&dd"
+msgstr "追加(&D)"
+
+#: dialog.py:60
 msgid "Block Name"
 msgstr "ブロック名"
 
-#: dialog.py:64
+#: dialog.py:68
 msgid "Block content:"
 msgstr "ブロックの内容:"
 
-#: dialog.py:432
+#: dialog.py:502
 msgid "Block deleted."
 msgstr "ブロックを削除しました。"
 
-#: dialog.py:459
+#: dialog.py:531
 msgid "Block moved to {0}."
 msgstr "ブロックを {0} に移動しました。"
 
-#: dialog.py:59
+#: dialog.py:63
 msgid "Block name:"
 msgstr "ブロック名:"
 
-#: dialog.py:316
+#: dialog.py:336
 msgid "Cannot remove category that contains blocks. Move or delete all blocks first."
 msgstr "ブロックを含むカテゴリは削除できません。先にすべてのブロックを移動または削除してください。"
 
-#: dialog.py:39
+#: dialog.py:43
 msgid "Categories:"
 msgstr "カテゴリ:"
 
-#: dialog.py:282
 #: dialog.py:302
+#: dialog.py:322
 msgid "Category already exists."
 msgstr "カテゴリが既に存在します。"
 
-#: dialog.py:280
-#: dialog.py:298
+#: dialog.py:300
+#: dialog.py:318
 msgid "Category name cannot be empty."
 msgstr "カテゴリ名は空にできません。"
 
-#: dialog.py:320
-#: dialog.py:425
+#: dialog.py:340
+#: dialog.py:495
 msgid "Confirm deletion"
 msgstr "削除の確認"
 
-#: dialog.py:294
+#: dialog.py:77
+msgid "De&lete"
+msgstr "削除(&L)"
+
+#: dialog.py:314
 msgid "Edit Category"
 msgstr "カテゴリの編集"
 
-#: dialog.py:276
+#: dialog.py:296
 msgid "Enter category name:"
 msgstr "カテゴリ名を入力:"
 
-#: dialog.py:280
-#: dialog.py:282
-#: dialog.py:298
+#: dialog.py:300
 #: dialog.py:302
-#: dialog.py:317
-#: dialog.py:370
-#: dialog.py:376
-#: dialog.py:518
-#: dialog.py:557
+#: dialog.py:318
+#: dialog.py:322
+#: dialog.py:337
+#: dialog.py:434
+#: dialog.py:440
+#: dialog.py:590
+#: dialog.py:629
 msgid "Error"
 msgstr "エラー"
 
-#: dialog.py:517
+#: dialog.py:589
 msgid "Failed to copy to clipboard. Please try again."
 msgstr "クリップボードへのコピーに失敗しました。もう一度お試しください。"
 
-#: dialog.py:556
+#: dialog.py:628
 msgid "Failed to paste. Please use Ctrl+V manually."
 msgstr "貼り付けに失敗しました。手動で Ctrl+V を使用してください。"
 
-#: dialog.py:134
-msgid "Move &Down"
-msgstr "下に移動(&D)"
+#: dialog.py:143
+msgid "Move &Down (Shift+Down Arrow)"
+msgstr "下へ移動(&D) (Shift+Down Arrow)"
 
-#: dialog.py:133
-msgid "Move &Up"
-msgstr "上に移動(&U)"
+#: dialog.py:142
+msgid "Move &Up (Shift+Up Arrow)"
+msgstr "上へ移動(&U) (Shift+Up Arrow)"
 
-#: dialog.py:442
+#: dialog.py:512
 msgid "Move Block"
 msgstr "ブロックの移動"
 
-#: dialog.py:74
-#: dialog.py:135
+#: dialog.py:144
 msgid "Move to Category"
 msgstr "カテゴリへ移動"
 
-#: dialog.py:499
+#: dialog.py:571
 msgid "Moved down"
 msgstr "下に移動しました"
 
-#: dialog.py:483
+#: dialog.py:555
 msgid "Moved up"
 msgstr "上に移動しました"
 
-#: dialog.py:75
-msgid "New &Category"
-msgstr "新規カテゴリ(&C)"
+#: dialog.py:79
+msgid "Ne&w Category"
+msgstr "新しいカテゴリ(&W)"
 
-#: dialog.py:276
+#: dialog.py:296
 msgid "New Category"
 msgstr "新規カテゴリ"
 
-#: dialog.py:294
+#: dialog.py:314
 msgid "New name for category:"
 msgstr "カテゴリの新名称:"
 
@@ -176,37 +181,54 @@ msgstr "カテゴリの新名称:"
 msgid "Opens xBlock dialog to manage and paste text blocks"
 msgstr "テキストブロックの管理と貼り付けを行う xBlock ダイアログを開きます"
 
-#: dialog.py:564
-msgid "Pin"
-msgstr "固定"
+#: dialog.py:141
+#: dialog.py:636
+msgid "Pin (Alt+P)"
+msgstr "ピン留め(&P)"
 
-#: dialog.py:469
+#: dialog.py:541
 msgid "Pinned"
 msgstr "固定済み"
 
-#: dialog.py:370
+#: dialog.py:434
 msgid "Please enter a block name."
 msgstr "ブロック名を入力してください。"
 
-#: dialog.py:441
+#: dialog.py:511
 msgid "Select destination category:"
 msgstr "移動先カテゴリを選択:"
 
-#: dialog.py:397
+#: dialog.py:80
+msgid "Show Pi&n"
+msgstr "ピン(&N)を表示"
+
+#: dialog.py:375
+msgid "Show Pin checked"
+msgstr "ピンを表示 チェック済み"
+
+#: dialog.py:375
+msgid "Show Pin not checked"
+msgstr "ピンを表示 未チェック"
+
+#: dialog.py:467
 msgid "Success"
 msgstr "成功"
 
-#: dialog.py:52
+#: dialog.py:56
 msgid "Text blocks:"
 msgstr "テキストブロック:"
 
-#: dialog.py:564
-msgid "Unpin"
-msgstr "固定解除"
+#: dialog.py:636
+msgid "Unpin (Alt+P)"
+msgstr "ピン留めを解除(&P)"
 
-#: dialog.py:469
+#: dialog.py:541
 msgid "Unpinned"
 msgstr "解除済み"
+
+#: dialog.py:197
+msgid "pin"
+msgstr "ピン"
 
 #: __init__.py:18
 #: __init__.py:32

@@ -99,6 +99,6 @@ Your support means the world. Let's build something great together
 
 ---
 
-© 2026 Chai Chaimee NVDA Add-on Released under GNU GPL
+© 2027 Chai Chaimee NVDA Add-on Released under GNU GPL
 
 </div>

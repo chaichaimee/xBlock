@@ -1,3 +1,4 @@
+# dialog.py
 
 import wx
 import api
@@ -19,6 +20,7 @@ class XBlockDialog(wx.Dialog):
 		self.editing = False
 		self.editingBlockName = None
 		self.editingCategory = None
+		self._blockNames = []
 		self._init_ui()
 		startCategory = self.config.get("lastCategory", "All")
 		if startCategory not in self.config["Categories"]:
@@ -69,12 +71,14 @@ class XBlockDialog(wx.Dialog):
 		right_sizer.Add(self.contentCtrl, 1, wx.EXPAND | wx.ALL, 5)
 
 		btn_sizer = wx.BoxSizer(wx.HORIZONTAL)
-		self.addBtn = wx.Button(right_panel, label=_("&Add"))
+		self.addBtn = wx.Button(right_panel, label=_("A&dd"))
 		self.editBtn = wx.Button(right_panel, label=_("&Edit"))
 		self.pasteBtn = wx.Button(right_panel, label=_("&Paste"))
-		self.removeBtn = wx.Button(right_panel, label=_("&Delete"))
-		self.moveBtn = wx.Button(right_panel, label=_("Move to Category"))
-		self.newCatBtn = wx.Button(right_panel, label=_("New &Category"))
+		self.removeBtn = wx.Button(right_panel, label=_("De&lete"))
+		self.moveBtn = wx.Button(right_panel, label=_("&Move to Category"))
+		self.newCatBtn = wx.Button(right_panel, label=_("Ne&w Category"))
+		self.showPinChk = wx.CheckBox(right_panel, label=_("Show Pi&n"))
+		self.showPinChk.SetValue(self._show_pin_enabled())
 		self.cancelBtn = wx.Button(right_panel, label=_("&Cancel"))
 		self.cancelBtn.Hide()
 		self.closeBtn = wx.Button(right_panel, id=wx.ID_CLOSE)
@@ -85,6 +89,7 @@ class XBlockDialog(wx.Dialog):
 		btn_sizer.Add(self.removeBtn, 0, wx.ALL, 2)
 		btn_sizer.Add(self.moveBtn, 0, wx.ALL, 2)
 		btn_sizer.Add(self.newCatBtn, 0, wx.ALL, 2)
+		btn_sizer.Add(self.showPinChk, 0, wx.ALL | wx.ALIGN_CENTER_VERTICAL, 2)
 		btn_sizer.Add(self.cancelBtn, 0, wx.ALL, 2)
 		btn_sizer.Add(self.closeBtn, 0, wx.ALL, 2)
 
@@ -95,7 +100,7 @@ class XBlockDialog(wx.Dialog):
 		main_sizer.Add(left_panel, 0, wx.EXPAND | wx.ALL, 5)
 		main_sizer.Add(right_panel, 1, wx.EXPAND | wx.ALL, 5)
 		self.SetSizer(main_sizer)
-		self.SetSize(800, 600)
+		self.SetSize(980, 600)
 		self.Centre()
 		self.SetEscapeId(self.closeBtn.GetId())
 
@@ -111,10 +116,12 @@ class XBlockDialog(wx.Dialog):
 		self.Bind(wx.EVT_BUTTON, self._on_add_block, self.addBtn)
 		self.Bind(wx.EVT_BUTTON, self._on_edit_block, self.editBtn)
 		self.Bind(wx.EVT_BUTTON, self._on_new_category, self.newCatBtn)
+		self.Bind(wx.EVT_CHECKBOX, self._on_toggle_show_pin, self.showPinChk)
 		self.Bind(wx.EVT_BUTTON, self._on_cancel_edit, self.cancelBtn)
 		self.Bind(wx.EVT_BUTTON, self._on_close, self.closeBtn)
 		self.Bind(wx.EVT_CLOSE, self._on_close)
 
+		self.Bind(wx.EVT_CHAR_HOOK, self._on_char_hook)
 		self.blockList.Bind(wx.EVT_KEY_DOWN, self._on_block_key_down)
 		self.blockList.Bind(wx.EVT_CONTEXT_MENU, self._on_block_context_menu)
 
@@ -130,10 +137,10 @@ class XBlockDialog(wx.Dialog):
 		# Block context menu
 		self.blockContextMenu = wx.Menu()
 		self.blockPasteItem = self.blockContextMenu.Append(wx.ID_PASTE, _("&Paste"))
-		self.blockEditItem = self.blockContextMenu.Append(wx.ID_EDIT, _("&Edit"))
-		self.blockPinItem = self.blockContextMenu.Append(wx.ID_ANY, _("&Pin/Unpin"))
-		self.blockMoveUpItem = self.blockContextMenu.Append(wx.ID_ANY, _("Move &Up"))
-		self.blockMoveDownItem = self.blockContextMenu.Append(wx.ID_ANY, _("Move &Down"))
+		self.blockEditItem = self.blockContextMenu.Append(wx.ID_EDIT, _("&Edit (Alt+E)"))
+		self.blockPinItem = self.blockContextMenu.Append(wx.ID_ANY, _("Pin (Alt+P)"))
+		self.blockMoveUpItem = self.blockContextMenu.Append(wx.ID_ANY, _("Move &Up (Shift+Up Arrow)"))
+		self.blockMoveDownItem = self.blockContextMenu.Append(wx.ID_ANY, _("Move &Down (Shift+Down Arrow)"))
 		self.blockMoveCatItem = self.blockContextMenu.Append(wx.ID_ANY, _("Move to Category"))
 		self.blockDeleteItem = self.blockContextMenu.Append(wx.ID_DELETE, _("&Delete"))
 		self.Bind(wx.EVT_MENU, self._on_paste, self.blockPasteItem)
@@ -161,7 +168,7 @@ class XBlockDialog(wx.Dialog):
 		self.currentCategory = cat_name
 		self.config["lastCategory"] = cat_name
 		self._refresh_category_list()
-		self._refresh_and_save(renormalize=True)
+		self._refresh_and_save(renormalize=True, keep_selection=False)
 		self._clear_inputs()
 		self._update_ui_state()
 
@@ -184,17 +191,27 @@ class XBlockDialog(wx.Dialog):
 		sorted_items = sorted(blocks_dict.items(),
 							  key=lambda x: (not x[1]["pinned"], x[1]["order"]))
 		self.blockList.DeleteAllItems()
-		for name, _ in sorted_items:
-			self.blockList.InsertItem(self.blockList.GetItemCount(), name)
+		self._blockNames = [name for name, data in sorted_items]
+		showPin = self._show_pin_enabled()
+		for name, data in sorted_items:
+			label = f"{name}, {_('pin')}" if showPin and data["pinned"] else name
+			self.blockList.InsertItem(self.blockList.GetItemCount(), label)
 		if sorted_items:
 			self.blockList.Select(0)
 			self.blockList.Focus(0)
 
 	def _get_selected_block_name(self):
 		sel = self.blockList.GetFirstSelected()
-		if sel == -1:
+		if sel == -1 or sel >= len(self._blockNames):
 			return None
-		return self.blockList.GetItemText(sel)
+		return self._blockNames[sel]
+
+	def _show_pin_enabled(self):
+		return str(self.config.get("showPin", True)).lower() != "false"
+
+	def _on_toggle_show_pin(self, event):
+		self.config["showPin"] = self.showPinChk.GetValue()
+		self._refresh_and_save(renormalize=False)
 
 	def _get_selected_block_data(self):
 		name = self._get_selected_block_name()
@@ -222,7 +239,7 @@ class XBlockDialog(wx.Dialog):
 		self.editingBlockName = None
 		self.editingCategory = None
 		self.cancelBtn.Hide()
-		self.addBtn.SetLabel(_("&Add"))
+		self.addBtn.SetLabel(_("A&dd"))
 		self._update_ui_state()
 
 	def _update_ui_state(self):
@@ -333,6 +350,38 @@ class XBlockDialog(wx.Dialog):
 		else:
 			event.Skip()
 
+	def _handle_block_shortcut(self, key, modifiers):
+		if self._get_selected_block_name() is None:
+			return False
+		if modifiers == wx.MOD_ALT and key == ord("P"):
+			self._on_toggle_pin(None)
+			return True
+		if self.editing:
+			return False
+		if modifiers == wx.MOD_ALT and key == ord("E"):
+			self._on_edit_block(None)
+			return True
+		if modifiers == wx.MOD_SHIFT and key == wx.WXK_UP:
+			self._on_move_up(None)
+			return True
+		if modifiers == wx.MOD_SHIFT and key == wx.WXK_DOWN:
+			self._on_move_down(None)
+			return True
+		return False
+
+	def _toggle_show_pin(self):
+		self.showPinChk.SetValue(not self.showPinChk.GetValue())
+		self._on_toggle_show_pin(None)
+		ui.message(_("Show Pin checked") if self.showPinChk.GetValue() else _("Show Pin not checked"))
+
+	def _on_char_hook(self, event):
+		if event.GetModifiers() == wx.MOD_ALT and event.GetKeyCode() == ord("N"):
+			self._toggle_show_pin()
+			return
+		if wx.Window.FindFocus() is self.blockList and self._handle_block_shortcut(event.GetKeyCode(), event.GetModifiers()):
+			return
+		event.Skip()
+
 	def _on_block_key_down(self, event):
 		key = event.GetKeyCode()
 		if key == wx.WXK_DELETE and self._get_selected_block_name() and not self.editing:
@@ -340,30 +389,42 @@ class XBlockDialog(wx.Dialog):
 		else:
 			event.Skip()
 
+	@staticmethod
+	def _order_of(data):
+		try:
+			return int(data.get("order", 0))
+		except (ValueError, TypeError):
+			return 0
+
+	def _next_order(self, blocks):
+		return max((self._order_of(data) for data in blocks.values()), default=-1) + 1
+
 	def _normalize_orders(self):
 		blocks = self.config["Categories"][self.currentCategory]["blocks"]
 		pinned_items = [(name, data) for name, data in blocks.items() if data.get("pinned", False)]
 		unpinned_items = [(name, data) for name, data in blocks.items() if not data.get("pinned", False)]
 
-		pinned_items.sort(key=lambda x: x[0].lower())
-		unpinned_items.sort(key=lambda x: x[0].lower())
+		pinned_items.sort(key=lambda x: (self._order_of(x[1]), x[0].lower()))
+		unpinned_items.sort(key=lambda x: (self._order_of(x[1]), x[0].lower()))
 
 		for idx, (name, data) in enumerate(pinned_items):
 			data["order"] = idx
 		for idx, (name, data) in enumerate(unpinned_items):
 			data["order"] = idx + len(pinned_items)
 
-	def _refresh_and_save(self, renormalize=True):
+	def _refresh_and_save(self, renormalize=True, select_name=None, keep_selection=True):
+		if select_name is None and keep_selection:
+			select_name = self._get_selected_block_name()
 		if renormalize:
 			self._normalize_orders()
-			save_config(self.config)
+		save_config(self.config)
 		self._refresh_block_list()
-		selected = self._get_selected_block_name()
-		if selected:
+		if select_name:
 			for i in range(self.blockList.GetItemCount()):
-				if self.blockList.GetItemText(i) == selected:
+				if self._blockNames[i] == select_name:
 					self.blockList.Select(i)
 					self.blockList.Focus(i)
+					self.blockList.EnsureVisible(i)
 					break
 
 	def _on_add_block(self, event):
@@ -379,6 +440,12 @@ class XBlockDialog(wx.Dialog):
 						  _("Error"), wx.OK | wx.ICON_ERROR)
 			return
 
+		previous = None
+		if self.editing and self.editingCategory == self.currentCategory:
+			previous = blocks.get(self.editingBlockName)
+		new_pinned = bool(previous) and previous.get("pinned", False) is True
+		new_order = self._order_of(previous) if previous else self._next_order(blocks)
+
 		if self.editing:
 			old_name = self.editingBlockName
 			old_cat = self.editingCategory
@@ -392,10 +459,10 @@ class XBlockDialog(wx.Dialog):
 
 		blocks[name] = {
 			"content": content.splitlines(),
-			"pinned": False,
-			"order": 0
+			"pinned": new_pinned,
+			"order": new_order
 		}
-		self._refresh_and_save(renormalize=True)
+		self._refresh_and_save(renormalize=True, select_name=name)
 		self._clear_inputs()
 		ui.message(_("Success"))
 		wx.CallAfter(self.blockList.SetFocus)
@@ -450,7 +517,9 @@ class XBlockDialog(wx.Dialog):
 			src_blocks = self.config["Categories"][self.currentCategory]["blocks"]
 			dest_blocks = self.config["Categories"][dest_cat]["blocks"]
 			if block_name in src_blocks:
-				dest_blocks[block_name] = src_blocks.pop(block_name)
+				moved_data = src_blocks.pop(block_name)
+				moved_data["order"] = self._next_order(dest_blocks)
+				dest_blocks[block_name] = moved_data
 				for cat in (self.currentCategory, dest_cat):
 					self.currentCategory = cat
 					self._normalize_orders()
@@ -564,7 +633,7 @@ class XBlockDialog(wx.Dialog):
 			block_name, block_data = self._get_selected_block_data()
 			if block_data:
 				is_pinned = block_data.get("pinned", False)
-				self.blockPinItem.SetItemLabel(_("Unpin") if is_pinned else _("Pin"))
+				self.blockPinItem.SetItemLabel(_("Unpin (Alt+P)") if is_pinned else _("Pin (Alt+P)"))
 				self.blockEditItem.Enable(not self.editing)
 				self.blockMoveUpItem.Enable(not self.editing)
 				self.blockMoveDownItem.Enable(not self.editing)

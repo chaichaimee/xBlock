@@ -1,58 +1,55 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: xBlock 2026.4.4\n"
+"Project-Id-Version: xBlock 2027.1.0\n"
 "Report-Msgid-Bugs-To: chaicm75@gmail.com\n"
-"POT-Creation-Date: 2026-04-16 17:15+0700\n"
-"PO-Revision-Date: 2026-04-16 17:30+0700\n"
+"POT-Creation-Date: 2026-12-29 15:20+0700\n"
+"PO-Revision-Date: \n"
 "Last-Translator: chaiBot and Malee Yamazaki\n"
 "Language-Team: Spanish\n"
 "Language: es\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"X-Generator: DevOn Addon\n"
+"X-Generator: ChaiBot Addon\n"
 
-#: dialog.py:70
-#: dialog.py:222
-msgid "&Add"
-msgstr "&Añadir"
-
-#: dialog.py:76
+#: dialog.py:82
 msgid "&Cancel"
 msgstr "&Cancelar"
 
-#: dialog.py:73
-#: dialog.py:136
+#: dialog.py:145
 msgid "&Delete"
 msgstr "&Eliminar"
 
-#: dialog.py:71
-#: dialog.py:131
+#: dialog.py:75
 msgid "&Edit"
 msgstr "&Editar"
 
-#: dialog.py:122
+#: dialog.py:140
+msgid "&Edit (Alt+E)"
+msgstr "&Editar (Alt+E)"
+
+#: dialog.py:131
 msgid "&Edit Category"
 msgstr "&Editar categoría"
 
-#: dialog.py:121
+#: dialog.py:78
+msgid "&Move to Category"
+msgstr "&Mover a categoría"
+
+#: dialog.py:130
 msgid "&New Category"
 msgstr "&Nueva categoría"
 
-#: dialog.py:72
-#: dialog.py:130
+#: dialog.py:76
+#: dialog.py:139
 msgid "&Paste"
 msgstr "&Pegar"
 
 #: dialog.py:132
-msgid "&Pin/Unpin"
-msgstr "&Fijar/Desfijar"
-
-#: dialog.py:123
 msgid "&Remove Category"
 msgstr "&Quitar categoría"
 
-#: dialog.py:411
+#: dialog.py:481
 msgid "&Save"
 msgstr "&Guardar"
 
@@ -60,115 +57,124 @@ msgstr "&Guardar"
 msgid "&Shortcut to open xBlock:"
 msgstr "&Atajo para abrir xBlock:"
 
-#: dialog.py:375
+#: dialog.py:439
 msgid "A block with this name already exists in this category."
 msgstr "Ya existe un bloque con este nombre en esta categoría."
 
-#: dialog.py:56
+#: dialog.py:74
+#: dialog.py:242
+msgid "A&dd"
+msgstr "&Añadir"
+
+#: dialog.py:60
 msgid "Block Name"
 msgstr "Nombre del bloque"
 
-#: dialog.py:64
+#: dialog.py:68
 msgid "Block content:"
 msgstr "Contenido del bloque:"
 
-#: dialog.py:432
+#: dialog.py:502
 msgid "Block deleted."
 msgstr "Bloque eliminado."
 
-#: dialog.py:459
+#: dialog.py:531
 msgid "Block moved to {0}."
 msgstr "Bloque movido a {0}."
 
-#: dialog.py:59
+#: dialog.py:63
 msgid "Block name:"
 msgstr "Nombre del bloque:"
 
-#: dialog.py:316
+#: dialog.py:336
 msgid "Cannot remove category that contains blocks. Move or delete all blocks first."
 msgstr "No se puede quitar una categoría que contiene bloques. Mueva o elimine todos los bloques primero."
 
-#: dialog.py:39
+#: dialog.py:43
 msgid "Categories:"
 msgstr "Categorías:"
 
-#: dialog.py:282
 #: dialog.py:302
+#: dialog.py:322
 msgid "Category already exists."
 msgstr "La categoría ya existe."
 
-#: dialog.py:280
-#: dialog.py:298
+#: dialog.py:300
+#: dialog.py:318
 msgid "Category name cannot be empty."
 msgstr "El nombre de la categoría no puede estar vacío."
 
-#: dialog.py:320
-#: dialog.py:425
+#: dialog.py:340
+#: dialog.py:495
 msgid "Confirm deletion"
 msgstr "Confirmar eliminación"
 
-#: dialog.py:294
+#: dialog.py:77
+msgid "De&lete"
+msgstr "E&liminar"
+
+#: dialog.py:314
 msgid "Edit Category"
 msgstr "Editar categoría"
 
-#: dialog.py:276
+#: dialog.py:296
 msgid "Enter category name:"
 msgstr "Ingrese el nombre de la categoría:"
 
-#: dialog.py:280
-#: dialog.py:282
-#: dialog.py:298
+#: dialog.py:300
 #: dialog.py:302
-#: dialog.py:317
-#: dialog.py:370
-#: dialog.py:376
-#: dialog.py:518
-#: dialog.py:557
+#: dialog.py:318
+#: dialog.py:322
+#: dialog.py:337
+#: dialog.py:434
+#: dialog.py:440
+#: dialog.py:590
+#: dialog.py:629
+# keep-identical
 msgid "Error"
 msgstr "Error"
 
-#: dialog.py:517
+#: dialog.py:589
 msgid "Failed to copy to clipboard. Please try again."
 msgstr "Error al copiar al portapapeles. Por favor, inténtelo de nuevo."
 
-#: dialog.py:556
+#: dialog.py:628
 msgid "Failed to paste. Please use Ctrl+V manually."
 msgstr "Error al pegar. Por favor, use Ctrl+V manualmente."
 
-#: dialog.py:134
-msgid "Move &Down"
-msgstr "Mover hacia &abajo"
+#: dialog.py:143
+msgid "Move &Down (Shift+Down Arrow)"
+msgstr "Mover hacia a&bajo (Mayús+Flecha abajo)"
 
-#: dialog.py:133
-msgid "Move &Up"
-msgstr "Mover hacia &arriba"
+#: dialog.py:142
+msgid "Move &Up (Shift+Up Arrow)"
+msgstr "Mover hacia a&rriba (Mayús+Flecha arriba)"
 
-#: dialog.py:442
+#: dialog.py:512
 msgid "Move Block"
 msgstr "Mover bloque"
 
-#: dialog.py:74
-#: dialog.py:135
+#: dialog.py:144
 msgid "Move to Category"
 msgstr "Mover a la categoría"
 
-#: dialog.py:499
+#: dialog.py:571
 msgid "Moved down"
 msgstr "Movido hacia abajo"
 
-#: dialog.py:483
+#: dialog.py:555
 msgid "Moved up"
 msgstr "Movido hacia arriba"
 
-#: dialog.py:75
-msgid "New &Category"
-msgstr "Nueva &categoría"
+#: dialog.py:79
+msgid "Ne&w Category"
+msgstr "&Nueva categoría"
 
-#: dialog.py:276
+#: dialog.py:296
 msgid "New Category"
 msgstr "Nueva categoría"
 
-#: dialog.py:294
+#: dialog.py:314
 msgid "New name for category:"
 msgstr "Nuevo nombre para la categoría:"
 
@@ -176,37 +182,54 @@ msgstr "Nuevo nombre para la categoría:"
 msgid "Opens xBlock dialog to manage and paste text blocks"
 msgstr "Abre el diálogo de xBlock para gestionar y pegar bloques de texto"
 
-#: dialog.py:564
-msgid "Pin"
-msgstr "Fijar"
+#: dialog.py:141
+#: dialog.py:636
+msgid "Pin (Alt+P)"
+msgstr "Fijar (Alt+P)"
 
-#: dialog.py:469
+#: dialog.py:541
 msgid "Pinned"
 msgstr "Fijado"
 
-#: dialog.py:370
+#: dialog.py:434
 msgid "Please enter a block name."
 msgstr "Por favor, ingrese un nombre de bloque."
 
-#: dialog.py:441
+#: dialog.py:511
 msgid "Select destination category:"
 msgstr "Seleccione la categoría de destino:"
 
-#: dialog.py:397
+#: dialog.py:80
+msgid "Show Pi&n"
+msgstr "Mostrar pi&n"
+
+#: dialog.py:375
+msgid "Show Pin checked"
+msgstr "Mostrar pin marcado"
+
+#: dialog.py:375
+msgid "Show Pin not checked"
+msgstr "Mostrar pin desmarcado"
+
+#: dialog.py:467
 msgid "Success"
 msgstr "Éxito"
 
-#: dialog.py:52
+#: dialog.py:56
 msgid "Text blocks:"
 msgstr "Bloques de texto:"
 
-#: dialog.py:564
-msgid "Unpin"
-msgstr "Desfijar"
+#: dialog.py:636
+msgid "Unpin (Alt+P)"
+msgstr "Desanclar (Alt+P)"
 
-#: dialog.py:469
+#: dialog.py:541
 msgid "Unpinned"
 msgstr "Desfijado"
+
+#: dialog.py:197
+msgid "pin"
+msgstr "fijar"
 
 #: __init__.py:18
 #: __init__.py:32
